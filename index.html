@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kompas – Standard Folder Structure</title>
+<style>
+:root {
+  --red:#C0392B;--red-l:#FDECEA;
+  --ops:#E67E22;--ops-l:#FEF5E7;
+  --med:#27AE60;--med-l:#EAF7EF;
+  --log:#8E44AD;--log-l:#F5EEF8;
+  --hr:#2980B9;--hr-l:#EBF5FB;
+  --fin:#16A085;--fin-l:#E8F8F5;
+  --com:#D35400;--com-l:#FEF0E6;
+  --asso:#7F8C8D;--asso-l:#F4F6F7;
+  --sup:#1A5276;--sup-l:#EAF2FF;
+  --pub-bg:#E8F8F0;--pub-border:#A9DFBF;--pub-txt:#1E8449;
+  --prv-bg:#EBF5FB;--prv-border:#AED6F1;--prv-txt:#1A5276;
+  --con-bg:#FDECEA;--con-border:#F1948A;--con-txt:#922B21;
+  --border:#E0E0E0;--text:#2C3E50;--muted:#7F8C8D;
+  --bg:#F7F9FC;--white:#fff;
+  --radius:10px;--shadow:0 2px 8px rgba(0,0,0,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+
+/* HEADER */
+.header{background:var(--white);border-bottom:2px solid var(--red);padding:16px 28px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.header img{height:36px;width:auto;object-fit:contain;flex-shrink:0}
+.header-title h1{font-size:15px;font-weight:600}
+.header-title p{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* SEARCH BAR */
+.search-bar{background:var(--white);border-bottom:1px solid var(--border);padding:10px 28px;display:flex;align-items:center;gap:10px}
+.search-bar input{flex:1;padding:7px 12px;border:1px solid var(--border);border-radius:7px;font-size:13px;outline:none}
+.search-bar input:focus{border-color:#2980B9}
+.search-hint{font-size:11px;color:var(--muted);white-space:nowrap}
+
+/* DEPT TABS */
+.dept-tabs{display:flex;gap:0;overflow-x:auto;background:var(--white);border-bottom:1px solid var(--border);padding:0 28px;scrollbar-width:none}
+.dept-tabs::-webkit-scrollbar{display:none}
+.dept-tab{padding:10px 14px 8px;border:none;background:none;cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:color .15s,border-color .15s}
+.dept-tab:hover{color:var(--text)}
+.dept-tab.active{color:var(--text);border-bottom-color:var(--dept-color)}
+.dept-dot{width:8px;height:8px;border-radius:50%;background:var(--dept-color);flex-shrink:0}
+
+/* MAIN */
+.main{padding:20px 28px;max-width:1000px;margin:0 auto}
+.dept-panel{display:none}
+.dept-panel.active{display:block}
+
+/* LEGEND */
+.legend{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
+.legend-dot{width:10px;height:10px;border-radius:3px}
+
+/* SECTION BLOCKS */
+.section-block{margin-bottom:14px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.section-header{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;user-select:none;border-left:4px solid var(--sec-color)}
+.section-header:hover{filter:brightness(.97)}
+.section-label{font-size:13px;font-weight:700;flex:1}
+.section-badge{font-size:10px;font-weight:700;border-radius:4px;padding:2px 7px;text-transform:uppercase;letter-spacing:.4px}
+.badge-pub{background:var(--pub-bg);color:var(--pub-txt);border:1px solid var(--pub-border)}
+.badge-prv{background:var(--prv-bg);color:var(--prv-txt);border:1px solid var(--prv-border)}
+.badge-con{background:var(--con-bg);color:var(--con-txt);border:1px solid var(--con-border)}
+.chevron{font-size:11px;color:var(--muted);transition:transform .2s}
+.chevron.open{transform:rotate(90deg)}
+.section-body{background:var(--white);border:1px solid var(--border);border-top:none;display:none}
+.section-body.open{display:block}
+
+/* FOLDER ROWS */
+.folder-row{border-bottom:1px solid #F5F5F5;padding:8px 14px 8px 14px}
+.folder-row:last-child{border-bottom:none}
+.folder-l2{display:flex;align-items:flex-start;gap:8px;padding-left:10px}
+.folder-l3{display:flex;align-items:flex-start;gap:8px;padding-left:28px;margin-top:4px}
+.folder-icon{font-size:13px;flex-shrink:0;margin-top:1px}
+.folder-name{font-size:12px;font-weight:600;color:var(--text)}
+.folder-docs{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
+.folder-docs span{display:inline-block;background:#F4F6F7;border:1px solid #E0E0E0;border-radius:4px;padding:1px 6px;margin:2px 2px 0 0;font-size:10px}
+.folder-docs span.kompas{background:#FFF9C4;border-color:#FFE082;color:#795548}
+.kompas-note{font-size:10px;color:#795548;background:#FFF9C4;border:1px solid #FFE082;border-radius:4px;padding:1px 6px;margin-left:4px;white-space:nowrap;vertical-align:middle}
+
+/* ARCHIVE ROWS */
+.archive-row{background:#FAFAFA;border-top:1px dashed #E0E0E0;padding:7px 14px 7px 24px;font-size:11px;color:var(--muted)}
+.archive-row strong{color:var(--text)}
+
+/* NO RESULTS */
+.no-results{text-align:center;padding:40px;color:var(--muted);font-size:13px}
+
+/* RESPONSIVE */
+@media(max-width:700px){.main{padding:14px 12px}.header{padding:12px 14px}.dept-tabs{padding:0 12px}.search-bar{padding:8px 12px}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <img id="kompas-logo" alt="Kompas">
+  <div class="header-title">
+    <h1>OCG Standard Folder Structure</h1>
+    <p>Where to store documents across all departments — mission sites</p>
+  </div>
+</div>
+
+<div class="search-bar">
+  <input type="text" id="search-input" placeholder="Search a folder or document type…" oninput="doSearch(this.value)">
+  <span class="search-hint">Search across all departments</span>
+</div>
+
+<div class="dept-tabs" id="dept-tabs">
+  <button class="dept-tab active" onclick="showDept('ope',this)" style="--dept-color:var(--ops)"><span class="dept-dot" style="--dept-color:var(--ops)"></span>OPE</button>
+  <button class="dept-tab" onclick="showDept('med',this)" style="--dept-color:var(--med)"><span class="dept-dot" style="--dept-color:var(--med)"></span>MED</button>
+  <button class="dept-tab" onclick="showDept('hr',this)" style="--dept-color:var(--hr)"><span class="dept-dot" style="--dept-color:var(--hr)"></span>HR</button>
+  <button class="dept-tab" onclick="showDept('log',this)" style="--dept-color:var(--log)"><span class="dept-dot" style="--dept-color:var(--log)"></span>LOG</button>
+  <button class="dept-tab" onclick="showDept('sup',this)" style="--dept-color:var(--sup)"><span class="dept-dot" style="--dept-color:var(--sup)"></span>SUPPLY</button>
+  <button class="dept-tab" onclick="showDept('fin',this)" style="--dept-color:var(--fin)"><span class="dept-dot" style="--dept-color:var(--fin)"></span>FINAD</button>
+  <button class="dept-tab" onclick="showDept('com',this)" style="--dept-color:var(--com)"><span class="dept-dot" style="--dept-color:var(--com)"></span>COMM</button>
+  <button class="dept-tab" onclick="showDept('asso',this)" style="--dept-color:var(--asso)"><span class="dept-dot" style="--dept-color:var(--asso)"></span>ASSO</button>
+  <button class="dept-tab" onclick="showDept('search',this)" style="--dept-color:#E74C3C;display:none" id="search-tab"><span class="dept-dot" style="--dept-color:#E74C3C"></span>Results</button>
+</div>
+
+<div class="main">
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--pub-txt)"></div>Public — visible to all groups</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--prv-txt)"></div>Private — department only</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--con-txt)"></div>Confidential — restricted access</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#F9A825"></div><span style="background:#FFF9C4;border:1px solid #FFE082;border-radius:4px;padding:1px 5px;font-size:10px;color:#795548">★</span> Also upload to Kompas</div>
+  </div>
+
+  <!-- ── OPE ── -->
+  <div class="dept-panel active" id="panel-ope">
+    <div class="section-block">
+      <div class="section-header" style="background:var(--pub-bg);--sec-color:var(--pub-txt)" onclick="toggleSection(this)">
+        <span class="section-label">OPE PUBLIC</span>
+        <span class="section-badge badge-pub">Public</span>
+        <span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Context analysis</div><div class="folder-docs"><span class="kompas">★ Country context analysis (non-sensitive)</span><span>External reports from other NGO/UN</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">EPREP</div><div class="folder-docs"><span class="kompas">★ Emergency Preparedness (EPREP)</span><span>Emergencies assessment and response</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Internal meetings</div><div class="folder-docs"><span>Coordo meetings</span><span>Intersectional meetings</span><span>Others</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Mission planning</div><div class="folder-docs"><span>Coordination Action Plan (CAP)</span><span class="kompas">★ Mission Strategy Paper (MSP)</span><span class="kompas">★ Prospects_one pager</span><span>Mission Strategies (HR, Log, Supply, Advocacy, Comms)</span><span>Mission Information Management</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Mission reporting &amp; follow-up</div><div class="folder-docs"><span class="kompas">★ Mission reports (annual and mid year)</span><span class="kompas">★ Mission sitreps / situation reports</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Maps</div><div class="folder-docs"><span class="kompas">★ Maps (non-sensitive)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Projects</div><div class="folder-docs"><span>Sub-folders by project</span><span>Project context analysis</span><span class="kompas">★ Project Document (PD) and Logframe</span><span class="kompas">★ Project reporting (sitreps, evaluations, activity reports, lessons learned)</span><span class="kompas">★ Project closure report (non-sensitive)</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Archives_Context analysis · Archives_EPREP · Archives_Internal meetings · Archives_Mission planning · Archives_Mission reporting · Archives_Maps · Archives_Projects</div>
+      </div>
+    </div>
+    <div class="section-block">
+      <div class="section-header" style="background:var(--prv-bg);--sec-color:var(--prv-txt)" onclick="toggleSection(this)">
+        <span class="section-label">OPE PRIVATE</span>
+        <span class="section-badge badge-prv">Private</span>
+        <span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Advocacy</div><div class="folder-docs"><span>Actor Mapping</span><span>Advocacy Strategy &amp; Plan</span><span>Advocacy testimonies &amp; trip reports</span><span>Advocacy sitreps</span><span>Briefing papers (validated)</span><span>Field visit ToR</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Audit</div><div class="folder-docs"><span>Internal audit report</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Context analysis</div><div class="folder-docs"><span>Context Analysis (sensitive)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">External relations</div><div class="folder-docs"><span>Correspondence (MoH / authorities / NGO)</span><span>External contact list</span><span>Minutes external actors</span><span>Stakeholder mapping</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Explo</div><div class="folder-docs"><span>Explo reports (sensitive)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Legal frame</div><div class="folder-docs"><span>Conventions</span><span>Host Country Agreement (HCA)</span><span>MOU / framework MOU</span><span>Registration</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Maps</div><div class="folder-docs"><span>Maps (sensitive)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Mission management</div><div class="folder-docs"><span>Internal meetings (sensitive)</span><span>Mission closure report (sensitive)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Reports &amp; Handover</div><div class="folder-docs"><span>Handover and EOM reports</span><span>Mission field visit reports</span><span>Project field visit reports</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Security</div><div class="folder-docs"><span class="kompas">★ Briefing Intensive Context (BIC)</span><span>Mission Security and Safety Plan</span><span>Mission Crisis Management Protocol</span><span>Travel Security Form (TSF - completed)</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Archives_Advocacy · Archives_Audit · Archives_Context analysis · Archives_External relations · Archives_Explo · Archives_Legal frame · Archives_Maps · Archives_Mission management · Archives_Reports_Handover · Archives_Security</div>
+      </div>
+    </div>
+    <div class="section-block">
+      <div class="section-header" style="background:var(--con-bg);--sec-color:var(--con-txt)" onclick="toggleSection(this)">
+        <span class="section-label">OPE CONFIDENTIAL</span>
+        <span class="section-badge badge-con">Confidential</span>
+        <span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Legal</div><div class="folder-docs"><span>Litigation files</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Management</div><div class="folder-docs"><span>Budget and team goals</span><span>Individual staff evaluations</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Security</div><div class="folder-docs"><span>Security incidents</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Archives_Legal · Archives_Management · Archives_Security</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MED ── -->
+  <div class="dept-panel" id="panel-med">
+    <div class="section-block">
+      <div class="section-header" style="background:var(--pub-bg);--sec-color:var(--pub-txt)" onclick="toggleSection(this)">
+        <span class="section-label">MED PUBLIC</span><span class="section-badge badge-pub">Public</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Chronograms</div><div class="folder-docs"><span class="kompas">★ Chronograms of medical activities</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">MSL</div><div class="folder-docs"><span class="kompas">★ Medical Standard List</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Reports</div><div class="folder-docs"><span>CAPA plan (pharma)</span><span class="kompas">★ Monthly/quarterly/annual medical reports</span><span>Weekly medical reports</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Staff health</div><div class="folder-docs"><span class="kompas">★ Mission Staff Health Policy</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Archives_Chronograms · Archives_MSL · Archives_Reports · Archives_Staff health</div>
+      </div>
+    </div>
+    <div class="section-block">
+      <div class="section-header" style="background:var(--prv-bg);--sec-color:var(--prv-txt)" onclick="toggleSection(this)">
+        <span class="section-label">MED PRIVATE</span><span class="section-badge badge-prv">Private</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Community activities</div><div class="folder-docs"><span class="kompas">★ Health Promotion strategy</span><span class="kompas">★ Training tools and communication materials</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">DataMED</div><div class="folder-docs"><span>Epidemiological survey data (aggregated)</span><span>Medical data/reports from MSF or external sources (MoH, WHO, Partners)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Data management</div><div class="folder-docs"><span class="kompas">★ Data management guidelines and protocols</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Documentation</div><div class="folder-docs"><span>Medical articles from scientific journals</span><span>Bibop orders</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">External contacts</div><div class="folder-docs"><span>List of external medical contacts (mission and project)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Health context</div><div class="folder-docs"><span class="kompas">★ Health context analyses</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">MEDEVAC</div><div class="folder-docs"><span>Medical evacuation plan</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Medical activities</div><div class="folder-docs"><span>Documents describing medical activities (PHC, secondary HC…)</span><span class="kompas">★ Medical reports</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Medical assessment</div><div class="folder-docs"><span class="kompas">★ Medical assessments</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Guidelines &amp; Procedures</div><div class="folder-docs"><span class="kompas">★ MSF guidelines adapted to country / SOPs</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">National health &amp; MoH</div><div class="folder-docs"><span class="kompas">★ National/country health policies and strategies</span><span class="kompas">★ National protocols and guidelines</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Operational research</div><div class="folder-docs"><span class="kompas">★ MSF medop research reports</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Pharmacy</div><div class="folder-docs"><span>Control card temperature (stock, refrigerators)</span><span>Orders</span><span>Pharmacy Management</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Reports &amp; Handover</div><div class="folder-docs"><span>Handover and EOM reports</span><span>Mission field visit reports</span><span>Project field visit reports</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Medical statistics</div><div class="folder-docs"><span>Baseline and medical statistics (DHIS2 exports, sitreps…)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Surveillance</div><div class="folder-docs"><span>Hospital committee</span><span>Medical surveillance (biological, bacteriological, radiation…)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Team management</div><div class="folder-docs"><span>Meeting minutes</span><span>Team planning / roster</span><span>Chronogram of activities</span><span>Roles and responsibilities</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Training</div><div class="folder-docs"><span class="kompas">★ Medical training material adapted to the field</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Same structure as MED Private folders</div>
+      </div>
+    </div>
+    <div class="section-block">
+      <div class="section-header" style="background:var(--con-bg);--sec-color:var(--con-txt)" onclick="toggleSection(this)">
+        <span class="section-label">MED CONFIDENTIAL</span><span class="section-badge badge-con">Confidential</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Incidents</div><div class="folder-docs"><span>Patient Safety Incident (PSI) Report</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Staff health</div><div class="folder-docs"><span>IMS medical card</span><span>IMS medical file</span><span>LHS medical file</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Management</div><div class="folder-docs"><span>Budget and team goals</span><span>Individual staff evaluations</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Archives_Incidents · Archives_Staff health · Archives_Management</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HR ── -->
+  <div class="dept-panel" id="panel-hr">
+    <div class="section-block">
+      <div class="section-header" style="background:var(--pub-bg);--sec-color:var(--pub-txt)" onclick="toggleSection(this)">
+        <span class="section-label">HR PUBLIC</span><span class="section-badge badge-pub">Public</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Admin management &amp; Staff pay</div><div class="folder-docs"><span class="kompas">★ HR forms / templates (absences, briefing plan, training, leave, roster…)</span><span>Guide to modifiable payroll variables</span><span class="kompas">★ Internal contact list (coordo and projects)</span><span class="kompas">★ Internal staff regulation and annexes</span><span class="kompas">★ Mission HR policies (non-sensitive)</span><span>Service notes</span><span>Visa approval process / procedure</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Operational &amp; Partners</div><div class="folder-docs"><span class="kompas">★ Mission HR strategy</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Cross cutting</div><div class="folder-docs"><span class="kompas">★ Induction presentation (mission/project)</span><span class="kompas">★ Organisational chart (coordo and projects)</span><span>Table of movements (no personal data)</span><span class="kompas">★ Welcome file / Welcome to mission guide</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Skills development</div><div class="folder-docs"><span>L&amp;D Policy / Strategy</span><span>Training plan / list</span><span>Training request form</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Archives_Admin management · Archives_Operational_Partners · Archives_Cross cutting · Archives_Skills development</div>
+      </div>
+    </div>
+    <div class="section-block">
+      <div class="section-header" style="background:var(--prv-bg);--sec-color:var(--prv-txt)" onclick="toggleSection(this)">
+        <span class="section-label">HR PRIVATE</span><span class="section-badge badge-prv">Private</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Administration &amp; Management</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Compensation &amp; Benefits</div><div class="folder-docs"><span>Benchmark reports</span><span>Household basket (Foodbasket)</span><span>Salary Grid</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Staff Committee</div><div class="folder-docs"><span>Staff Representative Files</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Payroll &amp; Salaries</div><div class="folder-docs"><span>Consolidation file + Payroll Verification Report</span><span>Social security declarations</span><span>Homere parameters and data</span><span>Payroll calculation / historical versions</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Policies &amp; Guides</div><div class="folder-docs"><span>Mission HR Guide / Handbook</span><span>Mission HR policies (sensitive)</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Legal</div><div class="folder-docs"><span>Country legislation (labour laws, tax)</span><span>Individual litigation files (sensitive)</span><span>Legal advice / opinion</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Meeting &amp; Communications</div><div class="folder-docs"><span>Meeting minutes (PD, staff meeting, supervisor…)</span><span>Official correspondence</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Operational support</div><div class="folder-docs"><span>Copy of service contracts (lawyer, training…)</span><span>HR matrix + HR narrative</span></div></div></div>
+        </div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">HR cross cutting</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Framework agreement</div><div class="folder-docs"><span>Framework Agreement with government (exemptions) — scanned copy</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Fundamentals</div><div class="folder-docs"><span>HR Fundamentals (PoA and mid-year)</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">HRNS reports</div><div class="folder-docs"><span>Human resources national staff reports</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Reports &amp; Handover</div><div class="folder-docs"><span>Sitreps HR</span><span>EoM reports</span><span>Handover reports</span><span>Field visit reports</span></div></div></div>
+        </div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">IMS management</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">IMS personal files</div><div class="folder-docs"><span>Sub-folders by LAST NAME and Name: Passport, Residence permit, ID card, Work permit, CV, Driver's licence, Visas, Info sheet, Diplomas, End of mission form, Flight ticket, Mandatory information, Medical certificate, Perdiem/reimbursement</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">IMS follow-up</div><div class="folder-docs"><span>Expat follow-up / dashboard</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Recruitment</div><div class="folder-docs"><span>Job opening forms</span></div></div></div>
+        </div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">MoH Incentive / DW management</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">MoH staff follow-up</div><div class="folder-docs"><span>All documents relating to MoH staff</span><span>Payment slip MoH &amp; operating costs</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Daily workers follow-up</div><div class="folder-docs"><span>Day workers tracking file</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Reserve list</div><div class="folder-docs"><span>List of reservists (emergency call up)</span></div></div></div>
+        </div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">LHS management</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Deceased staff files</div><div class="folder-docs"><span>Sub-folders by LAST NAME: Death certificate, Family consultation report, Death compensation</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Individual recruitment files</div><div class="folder-docs"><span>Sub-folders by LAST NAME: Motivation letter, CV, Test results, Interview result, Evaluation table</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">MSF files</div><div class="folder-docs"><span>Sub-folders by LAST NAME: Career interview, Disciplinary procedures, Employment contract, Flight ticket, Info sheet, BIC consent, MSF training certificates, Leave requests, Proof of life, Position profile, Signed IR, Evaluation, Job profile, Salary advance</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">LHS personal files</div><div class="folder-docs"><span>Sub-folders by LAST NAME: Bank info, Birth certificate, ID docs, Work permit, Diplomas, Medical board registration, Social security card, Marriage certificate, Driver's licence, Vaccination card, ID photos</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Recruitment process</div><div class="folder-docs"><span>Sub-folders by date/job position: Applications, Technical tests, Interview grids, Job profile, Candidate lists, Published job offer</span></div></div></div>
+        </div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Skills development</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Staff development</div><div class="folder-docs"><span>Career advising and onboarding</span><span>List of key staff</span><span>Mobility list</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Team development</div><div class="folder-docs"><span>Team objectives and skills development follow-up</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Training</div><div class="folder-docs"><span>Training plan</span><span>Training documents (participants list, content, date, evaluation)</span></div></div></div>
+        </div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Same structure as HR Private folders</div>
+      </div>
+    </div>
+    <div class="section-block">
+      <div class="section-header" style="background:var(--con-bg);--sec-color:var(--con-txt)" onclick="toggleSection(this)">
+        <span class="section-label">HR CONFIDENTIAL</span><span class="section-badge badge-con">Confidential</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Management</div><div class="folder-docs"><span>Abusive Behaviour Management</span><span>Disciplinary cases</span><span>NDPP List</span><span>Budget and team goals</span><span>Individual staff evaluations</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Non active documents</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── LOG ── -->
+  <div class="dept-panel" id="panel-log">
+    <div class="section-block">
+      <div class="section-header" style="background:var(--pub-bg);--sec-color:var(--pub-txt)" onclick="toggleSection(this)">
+        <span class="section-label">LOG PUBLIC</span><span class="section-badge badge-pub">Public</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Follow-up tools</div><div class="folder-docs"><span>Project logistics fundamentals</span><span>Project log Marmota / TMS</span><span>Telecom SAT follow-up</span><span>Fuel and Fleet Management Follow-up</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Policies &amp; Procedures</div><div class="folder-docs"><span>LOG team to define what to share publicly (IT, GIS, Cold Chain, Biomed, Watsan, Energy, Supply)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Supply needs &amp; Planning</div><div class="folder-docs"><span>Authorized requesters list</span><span>Engagement of Expenditure</span><span>Standard list</span><span>Chronograms</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Archives_Follow-up tools · Archives_Policies_Procedures · Archives_Supply needs_Planning</div>
+      </div>
+    </div>
+    <div class="section-block">
+      <div class="section-header" style="background:var(--prv-bg);--sec-color:var(--prv-txt)" onclick="toggleSection(this)">
+        <span class="section-label">LOG PRIVATE</span><span class="section-badge badge-prv">Private</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Applied security</div><div class="folder-docs"><span>GPS coordinates</span><span>List of PSAF equipment</span><span>Inventory of the safe room</span><span>Telephone list of safety contacts</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Biomed</div><div class="folder-docs"><span class="kompas">★ Country specific policies</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Budget</div><div class="folder-docs"><span>Logistics Support to the Budget</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Cold chain</div><div class="folder-docs"><span class="kompas">★ Country specific policies</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Energy</div><div class="folder-docs"><span class="kompas">★ Country specific policies</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">GIS</div><div class="folder-docs"><span class="kompas">★ Country specific policies</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">IT</div><div class="folder-docs"><span class="kompas">★ Country specific policies</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Facilities &amp; Premises</div><div class="folder-docs"><span class="kompas">★ Country specific policies</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Fleet management</div><div class="folder-docs"><span>Vehicle fleet</span><span class="kompas">★ Country specific policies</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Planetary health</div><div class="folder-docs"><span class="kompas">★ Country specific policies</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Radio &amp; Telecom</div><div class="folder-docs"><span class="kompas">★ Country specific policies</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Rehabilitation &amp; Construction</div><div class="folder-docs"><span>Construction cycle</span><span>Construction site report</span><span class="kompas">★ Country specific policies</span><span>Photos (installations, constructions)</span><span>Technical specifications</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Reports &amp; Handover</div><div class="folder-docs"><span>Handover and EOM reports</span><span>Mission field visit reports</span><span>Project field visit reports</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Team management</div><div class="folder-docs"><span>Meeting minutes</span><span>Team planning / roster</span><span>Maintenance chronogram</span><span>Roles and responsibilities</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Technical contracts</div><div class="folder-docs"><span>Tender call</span><span>Contracts</span><span>Application files (including non-selected companies)</span><span>Negotiation of candidature</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Watsan</div><div class="folder-docs"><span>Water, hygiene and sanitation project plan</span><span class="kompas">★ Country specific policies</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Same structure as LOG Private folders</div>
+      </div>
+    </div>
+    <div class="section-block">
+      <div class="section-header" style="background:var(--con-bg);--sec-color:var(--con-txt)" onclick="toggleSection(this)">
+        <span class="section-label">LOG CONFIDENTIAL</span><span class="section-badge badge-con">Confidential</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Security</div><div class="folder-docs"><span>Safety incidents</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Management</div><div class="folder-docs"><span>Budget and team goals</span><span>Individual staff evaluations</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Archives_Security · Archives_Management</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SUPPLY ── -->
+  <div class="dept-panel" id="panel-sup">
+    <div class="section-block">
+      <div class="section-header" style="background:var(--prv-bg);--sec-color:var(--prv-txt)" onclick="toggleSection(this)">
+        <span class="section-label">SUPPLY PRIVATE</span><span class="section-badge badge-prv">Private</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Inbound transport &amp; Customs</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Customs</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Market assessment &amp; Contracts</div><div class="folder-docs"><span>Comparative analysis of offers (CBA)</span><span>Market assessment report</span><span>Supplier quotation</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Transport documents</div></div></div>
+        </div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Outbound transport &amp; Distribution</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Transport documents</div><div class="folder-docs"><span>Air Way Bill (AWB)</span><span>Cargo Manifest</span><span>Delivery note</span><span>Freight Manifest</span><span>LTA (Long Term Agreement)</span><span>Packing list</span></div></div></div>
+        </div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Procurement</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Contracts monitoring sheet</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Framework agreement</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Market assessment</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Purchase files</div><div class="folder-docs"><span>Internal Request (IR)</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Supplier follow-up</div><div class="folder-docs"><span>Supplier evaluation table</span></div></div></div>
+        </div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Reports &amp; Handover</div><div class="folder-docs"><span>Handover and EOM reports</span><span>Mission field visit reports</span><span>Project field visit reports</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Stock management</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Stock moves</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Loans &amp; Donations</div><div class="folder-docs"><span>Donation certificate (in + out)</span><span>Donation and loan follow-up</span><span>Loan certificate</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Warehouse</div><div class="folder-docs"><span>Good Distribution Practice (GDP)</span><span>Layout</span></div></div></div>
+        </div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Transversal activities</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Essential doc</div><div class="folder-docs"><span class="kompas">★ Supply mission strategy</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Finance</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Guidelines &amp; Procedures</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">HR</div><div class="folder-docs"><span>Activity chronogram</span><span>Backup</span><span>Holiday planning</span><span>Job profiles (copies)</span></div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Intersection</div></div></div>
+          <div class="folder-l3"><span class="folder-icon">📂</span><div><div class="folder-name">Reporting</div><div class="folder-docs"><span>Monthly &amp; quarterly reports</span></div></div></div>
+        </div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Archives_Inbound transport_Customs · Archives_Outbound transport_Distribution · Archives_Procurement · Archives_Reports_Handover · Archives_Stock management · Archives_Transversal activities</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FINAD ── -->
+  <div class="dept-panel" id="panel-fin">
+    <div class="section-block">
+      <div class="section-header" style="background:var(--pub-bg);--sec-color:var(--pub-txt)" onclick="toggleSection(this)">
+        <span class="section-label">FINAD PUBLIC</span><span class="section-badge badge-pub">Public</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">FIN — Analysis</div><div class="folder-docs"><span>Finance inputs prepared for other departments</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">FIN — Templates &amp; Procedures</div><div class="folder-docs"><span class="kompas">★ Finance/Admin templates (invoice forms translated to local languages)</span><span class="kompas">★ Validation table coordo and projects (signed)</span><span>Donation lists and certificates</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Admin — Contact list</div><div class="folder-docs"><span class="kompas">★ Internal contact list (coordinator and projects)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Admin — Others</div><div class="folder-docs"><span>Other docs that Admin needs to share with all users</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Archives_Analysis · Archives_Templates_Procedures · Archives_Contact list · Archives_Others</div>
+      </div>
+    </div>
+    <div class="section-block">
+      <div class="section-header" style="background:var(--prv-bg);--sec-color:var(--prv-txt)" onclick="toggleSection(this)">
+        <span class="section-label">FINAD PRIVATE</span><span class="section-badge badge-prv">Private</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">FIN — Accountancy</div><div class="folder-docs"><span>Copy of national staff salary transfer authorization</span><span>Correspondence</span><span>Invoices and supporting accounting (reconciliation)</span><span>Salary corrections (HR)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">FIN — Finance Framework</div><div class="folder-docs"><span>Copies of local regulations</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">FIN — Internal &amp; External Audit</div><div class="folder-docs"><span>Audit correspondence</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">FIN — Institutional grants &amp; Donation</div><div class="folder-docs"><span>Correspondence with donors</span><span>Donor reports</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">FIN — Risk management &amp; ICS</div><div class="folder-docs"><span>Copies of commercial contracts</span><span>Correspondence</span><span>Follow-up commercial contracts</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">FIN — Team management</div><div class="folder-docs"><span>Meeting minutes</span><span>Team planning / roster</span><span>Chronogram of activities</span><span>Roles and responsibilities</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">FIN — Treasury management</div><div class="folder-docs"><span>Bank signatory list</span><span>Correspondence cash/banks</span><span>Journals (cash/bank)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Admin — Authorities</div><div class="folder-docs"><span>LOI, Registrations, etc.</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Admin — Calendar</div><div class="folder-docs"><span class="kompas">★ Admin calendar</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Admin — Memos</div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Archives_ADMIN (Authorities, Calendar, Memos) · Archives_FIN (Accountancy, Finance Framework, Grants, Audit, Risk, Team management, Treasury)</div>
+      </div>
+    </div>
+    <div class="section-block">
+      <div class="section-header" style="background:var(--con-bg);--sec-color:var(--con-txt)" onclick="toggleSection(this)">
+        <span class="section-label">FINAD CONFIDENTIAL</span><span class="section-badge badge-con">Confidential</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Budget</div><div class="folder-docs"><span>Approved budget BMR</span><span>Budget monitoring review</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Reports &amp; Handover</div><div class="folder-docs"><span>Handover and EOM reports</span><span>Mission and project field visit reports</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Risk management &amp; ICS</div><div class="folder-docs"><span>Fundamentals</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Team management</div><div class="folder-docs"><span>Objectives and evaluations</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Treasury management</div><div class="folder-docs"><span>Money security rules</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Archives_Budget · Archives_Reports_Handover · Archives_Risk · Archives_Team management · Archives_Treasury</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── COMM ── -->
+  <div class="dept-panel" id="panel-com">
+    <div class="section-block">
+      <div class="section-header" style="background:var(--pub-bg);--sec-color:var(--pub-txt)" onclick="toggleSection(this)">
+        <span class="section-label">COMMS PUBLIC</span><span class="section-badge badge-pub">Public</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Content production</div><div class="folder-docs"><span>AV guidelines</span><span>Consent form template</span><span>Data protection guidelines (GDPR)</span><span>MSF Logo</span><span>MSF identity manual</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Public Products &amp; Guidance Docs</div><div class="folder-docs"><span>Articles</span><span>Comms guidances &amp; briefings</span><span class="kompas">★ Comms and social media local guidelines</span><span>Crisis Info</span><span>Factsheets</span><span>Press releases</span><span class="kompas">★ Mission information and communication products</span><span>Q&amp;A and Talking Points</span><span>Reactive lines</span><span>Web updates</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Strategies &amp; Framework</div><div class="folder-docs"><span class="kompas">★ Country Communication Framework (CCF)</span><span class="kompas">★ Comms Initiative Framework (CIF)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Trainings</div><div class="folder-docs"><span class="kompas">★ A/V production training</span><span class="kompas">★ Comm and Media trainings</span><span class="kompas">★ Social media training</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Archives_Content production · Archives_Public Products · Archives_Strategic Framework · Archives_Trainings</div>
+      </div>
+    </div>
+    <div class="section-block">
+      <div class="section-header" style="background:var(--prv-bg);--sec-color:var(--prv-txt)" onclick="toggleSection(this)">
+        <span class="section-label">COMMS PRIVATE</span><span class="section-badge badge-prv">Private</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Contracts suppliers</div><div class="folder-docs"><span>Contracts with suppliers (copies)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Databases &amp; Contact list</div><div class="folder-docs"><span>Photographer/videographer contact list</span><span>AV database / press media database</span><span>Designers and other comms suppliers</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Ethical guidelines &amp; Consent forms</div><div class="folder-docs"><span>Consent forms signed</span><span>Licensed photos</span><span>Ethical guidelines</span><span>Personal data rights</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Events</div><div class="folder-docs"><span>Event docs / concept notes</span><span>Guest list</span><span>Licensed photos</span><span>Media review</span><span>Production files / invitations</span><span>Speeches</span><span>Visitors book</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Information &amp; Promotional material</div><div class="folder-docs"><span>Brochure</span><span>Health Promotion</span><span>Information sheet</span><span>Institutional Presentations</span><span>Newsletters</span><span>Posters / Leaflets</span><span>Signs, flags, T-shirts</span><span>Wish cards</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Management</div><div class="folder-docs"><span>HR (JD, profiles, expense forms)</span><span>Finance (annual plans, budget)</span><span>Meeting minutes, team planning, chronograms</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Media &amp; Social media</div><div class="folder-docs"><span>Media and social media monitoring</span><span>Media and social media mappings</span><span>Social media reports &amp; analysis</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Multimedia files</div><div class="folder-docs"><span>Videos, images, design works (if not stored in MSF Media Database)</span></div></div></div></div>
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Reports &amp; Handover</div><div class="folder-docs"><span>EOM and handover reports</span><span>Field visit ToR and Reports</span><span class="kompas">★ Activity reports</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Same structure as COMMS Private folders</div>
+      </div>
+    </div>
+    <div class="section-block">
+      <div class="section-header" style="background:var(--con-bg);--sec-color:var(--con-txt)" onclick="toggleSection(this)">
+        <span class="section-label">COMM CONFIDENTIAL</span><span class="section-badge badge-con">Confidential</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">Management</div><div class="folder-docs"><span>Budget and team goals</span><span>Individual staff evaluations</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Non active documents</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ASSO ── -->
+  <div class="dept-panel" id="panel-asso">
+    <div class="section-block">
+      <div class="section-header" style="background:var(--pub-bg);--sec-color:var(--pub-txt)" onclick="toggleSection(this)">
+        <span class="section-label">ASSO PUBLIC</span><span class="section-badge badge-pub">Public</span><span class="chevron open">▶</span>
+      </div>
+      <div class="section-body open">
+        <div class="folder-row"><div class="folder-l2"><span class="folder-icon">📁</span><div><div class="folder-name">ALF — Association Life Field</div><div class="folder-docs"><span>Visible and writable by all groups</span></div></div></div></div>
+        <div class="archive-row"><strong>📦 Archives</strong> — Non active documents. Create sub-folders as needed.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SEARCH RESULTS ── -->
+  <div class="dept-panel" id="panel-search">
+    <div id="search-results"></div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+document.getElementById('kompas-logo').src = 'data:image/png;base64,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';
+
+function showDept(id, btn) {
+  document.querySelectorAll('.dept-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.dept-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+
+function doSearch(q) {
+  const searchTab = document.getElementById('search-tab');
+  const resultsDiv = document.getElementById('search-results');
+  if (!q || q.length < 2) {
+    searchTab.style.display = 'none';
+    if (document.getElementById('panel-search').classList.contains('active')) {
+      showDept('ope', document.querySelector('.dept-tab'));
+    }
+    return;
+  }
+  searchTab.style.display = 'flex';
+  showDept('search', searchTab);
+
+  const lower = q.toLowerCase();
+  const allRows = document.querySelectorAll('#panel-ope .folder-row, #panel-med .folder-row, #panel-hr .folder-row, #panel-log .folder-row, #panel-sup .folder-row, #panel-fin .folder-row, #panel-com .folder-row, #panel-asso .folder-row');
+  const deptMap = {ope:'OPE',med:'MED',hr:'HR',log:'LOG',sup:'SUPPLY',fin:'FINAD',com:'COMM',asso:'ASSO'};
+  let html = '';
+  let count = 0;
+
+  allRows.forEach(row => {
+    const text = row.innerText.toLowerCase();
+    if (text.includes(lower)) {
+      const panel = row.closest('.dept-panel');
+      const deptKey = panel.id.replace('panel-','');
+      const dept = deptMap[deptKey] || deptKey.toUpperCase();
+      const section = row.closest('.section-block');
+      const sectionName = section ? section.querySelector('.section-label').innerText : '';
+      const badge = section ? section.querySelector('.section-badge').innerText : '';
+      html += '<div style="background:var(--white);border:1px solid var(--border);border-radius:8px;margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow)">';
+      html += '<div style="padding:6px 12px;background:#F8F9FA;border-bottom:1px solid var(--border);font-size:11px;color:var(--muted);display:flex;gap:8px;align-items:center">';
+      html += '<strong style="color:var(--text)">' + dept + '</strong>';
+      html += '<span>›</span><span>' + sectionName + '</span>';
+      if (badge) html += '<span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:#F4F6F7;border:1px solid var(--border)">' + badge + '</span>';
+      html += '</div>';
+      html += '<div style="padding:8px 12px">' + row.innerHTML + '</div>';
+      html += '</div>';
+      count++;
+    }
+  });
+
+  if (count === 0) {
+    html = '<div class="no-results">No folders or documents found matching "<strong>' + q + '</strong>"</div>';
+  } else {
+    html = '<div style="font-size:12px;color:var(--muted);margin-bottom:12px">' + count + ' result' + (count>1?'s':'') + ' for "<strong style=\'color:var(--text)\'>' + q + '</strong>"</div>' + html;
+  }
+  resultsDiv.innerHTML = html;
+}
+</script>
+</body>
+</html>
